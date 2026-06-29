@@ -1,3 +1,8 @@
+/*
+ * This file is part of the Meteor Client distribution (https://github.com/MeteorDevelopment/meteor-client).
+ * Copyright (c) Meteor Development.
+ */
+
 package meteordevelopment.meteorclient.utils.skyblock.terminal;
 
 import meteordevelopment.meteorclient.MeteorClient;
@@ -31,6 +36,10 @@ public class TerminalUtils {
         return currentTerm;
     }
 
+    public static void setCurrentTerm(TerminalHandler handler) {
+        currentTerm = handler;
+    }
+
     public static TerminalHandler getLastTermOpened() {
         return lastTermOpened;
     }
@@ -51,7 +60,7 @@ public class TerminalUtils {
                     break;
                 }
             }
-            if (type != null) {p
+            if (type != null) {
                 if (currentTerm != null && !currentTerm.isClicked && currentTerm.windowCount <= 2) {
                     leaveTerm();
                 }

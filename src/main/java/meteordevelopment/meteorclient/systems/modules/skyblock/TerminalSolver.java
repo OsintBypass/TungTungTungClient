@@ -1,3 +1,8 @@
+/*
+ * This file is part of the Meteor Client distribution (https://github.com/MeteorDevelopment/meteor-client).
+ * Copyright (c) Meteor Development.
+ */
+
 package meteordevelopment.meteorclient.systems.modules.skyblock;
 
 import meteordevelopment.meteorclient.events.render.Render2DEvent;
@@ -189,6 +194,14 @@ public class TerminalSolver extends Module {
         if (cancelMelody.get() && term.type.name().equals("MELODY")) return;
 
         Screen current = mc.screen;
+
+        // Handle TerminalSimulatorGUI (simulation mode)
+        if (current instanceof meteordevelopment.meteorclient.utils.skyblock.terminal.sim.TerminalSimulatorGUI simGui) {
+            renderOnSimulatorGUI(event, term, simGui);
+            if (debug.get()) renderDebug(event, term);
+            return;
+        }
+
         if (!(current instanceof AbstractContainerScreen<?> containerScreen)) return;
 
         if (renderMode.get() == RenderMode.CustomGUI) {
@@ -222,6 +235,35 @@ public class TerminalSolver extends Module {
         }
 
         if (debug.get()) renderDebug(event, term);
+    }
+
+    private void renderOnSimulatorGUI(Render2DEvent event, TerminalHandler term, meteordevelopment.meteorclient.utils.skyblock.terminal.sim.TerminalSimulatorGUI simGui) {
+        // For simulation mode, we render the solution overlay directly on the simulator GUI
+        int slotSize = (int) (18 * simGui.termSize);
+        int gap = simGui.gap;
+        int leftPos = simGui.leftPos;
+        int topPos = simGui.topPos;
+
+        for (int i = 0; i < term.type.windowSize; i++) {
+            Color color = term.getSlotColor(i);
+            if (color == null) continue;
+
+            int row = i / 9;
+            int col = i % 9;
+            int x = leftPos + col * (slotSize + gap);
+            int y = topPos + row * (slotSize + gap);
+
+            // Draw overlay with some transparency
+            int alpha = 180; // Semi-transparent
+            Color overlayColor = new Color(color.r, color.g, color.b, alpha);
+            event.graphics.fill(x, y, x + slotSize, y + slotSize, overlayColor.getPacked());
+
+            // Draw border to highlight
+            event.graphics.fill(x, y, x + slotSize, y + 1, color.getPacked());
+            event.graphics.fill(x, y + slotSize - 1, x + slotSize, y + slotSize, color.getPacked());
+            event.graphics.fill(x, y, x + 1, y + slotSize, color.getPacked());
+            event.graphics.fill(x + slotSize - 1, y, x + slotSize, y + slotSize, color.getPacked());
+        }
     }
 
     private void renderCustomGui(Render2DEvent event, TerminalHandler term) {

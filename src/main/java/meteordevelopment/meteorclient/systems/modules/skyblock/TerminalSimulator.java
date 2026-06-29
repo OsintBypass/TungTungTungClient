@@ -1,3 +1,8 @@
+/*
+ * This file is part of the Meteor Client distribution (https://github.com/MeteorDevelopment/meteor-client).
+ * Copyright (c) Meteor Development.
+ */
+
 package meteordevelopment.meteorclient.systems.modules.skyblock;
 
 import meteordevelopment.meteorclient.events.packets.PacketEvent;
@@ -23,15 +28,16 @@ public class TerminalSimulator extends Module {
     public void onActivate() {
         simScreenOpen = false;
         clickCount = 0;
-        if (mc.screen == null) {
+        if (mc != null) {
             mc.setScreen(new TermStartGUI());
         }
     }
 
     @Override
     public void onDeactivate() {
-        if (mc.screen instanceof meteordevelopment.meteorclient.utils.skyblock.terminal.sim.TermSimGUI
-            || mc.screen instanceof TermStartGUI) {
+        if (mc != null && (mc.screen instanceof meteordevelopment.meteorclient.utils.skyblock.terminal.sim.TermSimGUI
+            || mc.screen instanceof TermStartGUI
+            || mc.screen instanceof meteordevelopment.meteorclient.utils.skyblock.terminal.sim.TerminalSimulatorGUI)) {
             mc.setScreen(null);
         }
         simScreenOpen = false;

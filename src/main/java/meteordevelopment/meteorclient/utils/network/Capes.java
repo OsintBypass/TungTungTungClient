@@ -101,7 +101,7 @@ public class Capes {
             return;
         }
 
-        File[] capeFiles = capesDir.listFiles((dir, name) -> 
+        File[] capeFiles = capesDir.listFiles((dir, name) ->
             name.endsWith(".png") || name.endsWith(".jpg") || name.endsWith(".jpeg"));
 
         if (capeFiles != null) {
@@ -154,7 +154,7 @@ public class Capes {
 
     public static Identifier get(Player player) {
         // Respect the Capes module toggle
-        if (!Modules.get().isActive(CapesModule.class)) return null;
+        if (Modules.get() == null || !Modules.get().isActive(CapesModule.class) || player == null || mc == null || mc.player == null) return null;
 
         if (localPathCapeName != null && player == mc.player) {
             Cape cape = TEXTURES.get(localPathCapeName);
@@ -322,6 +322,7 @@ public class Capes {
         }
 
         public void register() {
+            if (mc == null || mc.getTextureManager() == null) return;
             mc.getTextureManager().register(identifier, new DynamicTexture(null, img));
             img = null;
 

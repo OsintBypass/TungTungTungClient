@@ -1,3 +1,8 @@
+/*
+ * This file is part of the Meteor Client distribution (https://github.com/MeteorDevelopment/meteor-client).
+ * Copyright (c) Meteor Development.
+ */
+
 package meteordevelopment.meteorclient.utils.skyblock.terminal.sim;
 
 import meteordevelopment.meteorclient.systems.modules.Modules;
@@ -50,8 +55,10 @@ public class TermStartGUI extends Screen {
     }
 
     private void openSim(TerminalTypes type) {
-        TermSimGUI gui = new TermSimGUI(type.windowSize, Component.literal(type.termName));
-        gui.fillItems(SimUtils.generateItems(type));
+        if (mc.player == null || mc.font == null) return;
+
+        // Use the new terminal simulator GUI
+        TerminalSimulatorGUI gui = new TerminalSimulatorGUI(type);
 
         TerminalSimulator sim = Modules.get().get(TerminalSimulator.class);
         if (sim != null) {
@@ -65,17 +72,19 @@ public class TermStartGUI extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
-        graphics.text(mc.font, Component.literal("Terminal Simulator"), width / 2 - 50, 20, 0xFFFFFF, false);
+        if (mc.font != null) {
+            graphics.text(mc.font, Component.literal("Terminal Simulator"), width / 2 - 50, 20, 0xFFFFFF, false);
 
-        TerminalSimulator sim = Modules.get().get(TerminalSimulator.class);
-        if (sim != null && sim.getPbTime() > 0) {
-            graphics.text(mc.font, Component.literal("PB: " + sim.getPbTime() + "ms"), width / 2 - 50, 35, 0xAAAAAA, false);
+            TerminalSimulator sim = Modules.get().get(TerminalSimulator.class);
+            if (sim != null && sim.getPbTime() > 0) {
+                graphics.text(mc.font, Component.literal("PB: " + sim.getPbTime() + "ms"), width / 2 - 50, 35, 0xAAAAAA, false);
+            }
         }
     }
 
     @Override
     public boolean keyPressed(KeyEvent input) {
-        if (input.key() == GLFW.GLFW_KEY_ESCAPE || mc.options.keyInventory.matches(input)) {
+        if (input.key() == GLFW.GLFW_KEY_ESCAPE || (mc.options != null && mc.options.keyInventory.matches(input))) {
             onClose();
             return true;
         }

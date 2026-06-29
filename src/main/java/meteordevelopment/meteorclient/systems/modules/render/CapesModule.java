@@ -35,7 +35,7 @@ public class CapesModule extends Module {
                     int idx = name.lastIndexOf('.');
                     if (idx > 0) name = name.substring(0, idx);
 
-                    Capes.addLocalCape(f.getAbsolutePath());
+                    Capes.addLocalPathCape(f.getAbsolutePath());
                     if (currentCapeName != null && !currentCapeName.equals(name)) {
                         Capes.removeLocalCape(currentCapeName);
                     }

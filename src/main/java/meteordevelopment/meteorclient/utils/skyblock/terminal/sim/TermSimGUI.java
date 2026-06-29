@@ -1,3 +1,8 @@
+/*
+ * This file is part of the Meteor Client distribution (https://github.com/MeteorDevelopment/meteor-client).
+ * Copyright (c) Meteor Development.
+ */
+
 package meteordevelopment.meteorclient.utils.skyblock.terminal.sim;
 
 import meteordevelopment.meteorclient.systems.modules.Modules;
@@ -19,8 +24,17 @@ public class TermSimGUI extends AbstractContainerScreen<TermSimMenu> {
     private final int windowSize;
 
     public TermSimGUI(int size, Component title) {
-        super(new TermSimMenu(0, size), mc.player.getInventory(), title);
+        super(new TermSimMenu(0, size), mc.player != null ? mc.player.getInventory() : null, title, calculateWidth(), calculateHeight(size));
         this.windowSize = size;
+    }
+
+    private static int calculateWidth() {
+        return 176;  // 8 left + 9*18 + 8 right = 176
+    }
+
+    private static int calculateHeight(int size) {
+        int rows = (size + 8) / 9; // Ceiling division
+        return 18 + rows * 18 + 8; // 18 top + rows*18 + 8 bottom
     }
 
     @Override

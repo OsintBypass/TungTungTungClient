@@ -1,3 +1,8 @@
+/*
+ * This file is part of the Meteor Client distribution (https://github.com/MeteorDevelopment/meteor-client).
+ * Copyright (c) Meteor Development.
+ */
+
 package meteordevelopment.meteorclient.utils.skyblock.terminal.handlers;
 
 import meteordevelopment.meteorclient.utils.render.color.Color;
@@ -49,8 +54,13 @@ public abstract class TerminalHandler {
     public abstract List<Integer> solve(List<ItemStack> items);
 
     public void click(int slotIndex, int button, boolean simulate) {
+        if (simulate) {
+            simulateClick(slotIndex, button);
+            isClicked = true;
+            return;
+        }
+
         if (mc.screen instanceof AbstractContainerScreen<?> containerScreen) {
-            if (simulate) simulateClick(slotIndex, button);
             isClicked = true;
             mc.gameMode.handleContainerInput(
                 containerScreen.getMenu().containerId,
