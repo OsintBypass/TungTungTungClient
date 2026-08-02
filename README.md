@@ -92,3 +92,9 @@ OdTheKing, is the same story, you would probably have to message him on <a href=
 <p style="margin-top: 20px; font-style: italic;">
   If you have any other questions, check our <a href="https://meteorclient.com/faq" style="color: #0969da; text-decoration: none;">FAQ</a> or ask in our <a href="https://meteorclient.com/discord" style="color: #0969da; text-decoration: none;">Discord</a> server.
 </p>
+
+
+
+
+
+I already lost interest in this project. Ai really takes the fun out of it.
